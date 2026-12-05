@@ -1,0 +1,51 @@
+# Instrumented baselines for the redundancy measure.
+#
+# WHY: the redundancy ratio is only defined for an arm that keeps count tables,
+# and the published baseline keeps none, so job 378 could report the measure for
+# the mechanism arms but had nothing to compare them with. The task description's
+# central claim -- that shared exploration reduces redundant state-action
+# sampling -- is therefore untested rather than unproven.
+#
+# HOW: sm_active_selection=True makes the controller record every (obs, action)
+# into the tables. sm_select_beta=0 makes the bonus it computes exactly zero,
+# because the bonus is scaled by beta before being added to the acting values.
+# The policy is therefore the baseline's, while the counts are the mechanism's.
+#
+# TWO projections per scenario, because the measure is only comparable between
+# arms that hash the same space (see the Method chapter). 'all' pairs with the
+# all-features arm of job 378; the slice pairs with the chosen-features arm.
+#
+# NOTE: drawing the hash matrix consumes random numbers at startup, so these runs
+# are not bit-identical to job 378's baselines, only statistically equivalent.
+#
+# arm            map         obs_slice  steps      seed  test_interval
+baseinstr_all    3m          all        4050000    1     20000
+baseinstr_all    3m          all        4050000    2     20000
+baseinstr_all    3m          all        4050000    3     20000
+baseinstr_all    3m          all        4050000    4     20000
+baseinstr_all    3m          all        4050000    5     20000
+baseinstr_sel    3m          4:19       4050000    1     20000
+baseinstr_sel    3m          4:19       4050000    2     20000
+baseinstr_sel    3m          4:19       4050000    3     20000
+baseinstr_sel    3m          4:19       4050000    4     20000
+baseinstr_sel    3m          4:19       4050000    5     20000
+baseinstr_all    5m_vs_6m    all        10050000   1     50000
+baseinstr_all    5m_vs_6m    all        10050000   2     50000
+baseinstr_all    5m_vs_6m    all        10050000   3     50000
+baseinstr_all    5m_vs_6m    all        10050000   4     50000
+baseinstr_all    5m_vs_6m    all        10050000   5     50000
+baseinstr_sel    5m_vs_6m    4:34       10050000   1     50000
+baseinstr_sel    5m_vs_6m    4:34       10050000   2     50000
+baseinstr_sel    5m_vs_6m    4:34       10050000   3     50000
+baseinstr_sel    5m_vs_6m    4:34       10050000   4     50000
+baseinstr_sel    5m_vs_6m    4:34       10050000   5     50000
+baseinstr_all    3s_vs_5z    all        10050000   1     50000
+baseinstr_all    3s_vs_5z    all        10050000   2     50000
+baseinstr_all    3s_vs_5z    all        10050000   3     50000
+baseinstr_all    3s_vs_5z    all        10050000   4     50000
+baseinstr_all    3s_vs_5z    all        10050000   5     50000
+baseinstr_sel    3s_vs_5z    4:34       10050000   1     50000
+baseinstr_sel    3s_vs_5z    4:34       10050000   2     50000
+baseinstr_sel    3s_vs_5z    4:34       10050000   3     50000
+baseinstr_sel    3s_vs_5z    4:34       10050000   4     50000
+baseinstr_sel    3s_vs_5z    4:34       10050000   5     50000
