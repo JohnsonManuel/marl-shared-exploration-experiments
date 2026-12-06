@@ -15,7 +15,7 @@ Everything below is run **on krull**, after `ssh YOUR_USERNAME@krull`.
 
 ```bash
 cd "/projects/users/$USER"
-git clone https://github.com/JohnsonManuel/marl-cluster.git
+git clone https://github.com/JohnsonManuel/marl-shared-exploration-experiments.git marl-cluster
 cd marl-cluster
 mkdir -p logs
 ```

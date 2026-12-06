@@ -38,7 +38,7 @@ preemption at hour 18 loses the run outright.
 
 ```bash
 # 1. on a fresh Ubuntu 24.04 VM
-git clone https://github.com/JohnsonManuel/marl-cluster.git
+git clone https://github.com/JohnsonManuel/marl-shared-exploration-experiments.git marl-cluster
 cd marl-cluster
 bash cloud/setup_vm.sh                 # 15-25 min, mostly the 4.7 GB SC2 download
 ```

@@ -12,7 +12,7 @@
 # 3.12 there.
 #
 # Usage, as root or with sudo, on a fresh VM:
-#   git clone https://github.com/JohnsonManuel/marl-cluster.git
+#   git clone https://github.com/JohnsonManuel/marl-shared-exploration-experiments.git marl-cluster
 #   cd marl-cluster && bash cloud/setup_vm.sh
 #
 # Takes roughly 15-25 minutes, most of it the 4.7 GB StarCraft II download.
