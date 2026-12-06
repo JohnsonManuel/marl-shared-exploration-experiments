@@ -28,8 +28,14 @@
 # at the latest step both sides reached, so whatever this run completes is
 # usable. Stop it whenever you need to.
 #
-#   bash cloud/run_redundancy.sh            # 12 runs, 2 seeds
-#   SEEDS="1 2 3" bash cloud/run_redundancy.sh   # 18 runs, slower per run
+# ONE SEED IS ENOUGH HERE, and that is a judgement about this measure rather
+# than a shortcut. The mechanism's redundancy varies little between seeds: the
+# five-seed standard deviations in jobs 378/379 run from 0.005 to 0.034. A
+# single baseline value falling outside that band is therefore decisive, and one
+# falling inside it would not be rescued by more seeds.
+#
+#   bash cloud/run_redundancy.sh                  # 6 runs, seed 1
+#   SEEDS="1 2" bash cloud/run_redundancy.sh      # 12 runs, if time allows
 # =============================================================================
 set -u
 PROJECT="${PROJECT:-/root/marl-cluster}"
@@ -38,7 +44,7 @@ VENV="${PROJECT}/.venv-cloud"
 LOGS="${PROJECT}/logs/redundancy"
 export SC2PATH="${PROJECT}/StarCraftII"
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
-SEEDS="${SEEDS:-1 2}"
+SEEDS="${SEEDS:-1}"
 mkdir -p "$LOGS"
 cd "$EPYMARL" || { echo "no epymarl at $EPYMARL" >&2; exit 1; }
 
