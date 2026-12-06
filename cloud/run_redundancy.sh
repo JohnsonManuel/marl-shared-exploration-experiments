@@ -40,7 +40,7 @@
 set -u
 PROJECT="${PROJECT:-/root/marl-cluster}"
 EPYMARL="${PROJECT}/epymarl"
-VENV="${PROJECT}/.venv-cloud"
+VENV="${PROJECT}/.venv"
 LOGS="${PROJECT}/logs/redundancy"
 export SC2PATH="${PROJECT}/StarCraftII"
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
