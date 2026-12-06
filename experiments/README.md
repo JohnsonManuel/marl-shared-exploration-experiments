@@ -35,3 +35,15 @@ Hetzner CCX43; see `../cloud/` for the setup and launch scripts, and
 Every run writes `test_battle_won_mean` and, where the mechanism is enabled,
 `sm_redundancy_ratio` at each evaluation point, preceded by the `t_env` line
 giving the step count. The analysis scripts parse exactly those.
+
+## Where the logs are
+
+The run logs, curves and summaries that used to sit in this directory now live
+in their own archive, so that this repository stays small enough to clone just
+to read the run scripts:
+
+  https://github.com/JohnsonManuel/marl-thesis-logs
+
+That archive holds every campaign — 45-run published set, the MAPPO arrays, the
+IQL campaigns, the cloud redundancy runs and the experiment tracker's records
+for all 114 cluster runs. The launch scripts and configurations stay here.
